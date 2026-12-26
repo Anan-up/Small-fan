@@ -1,33 +1,37 @@
 [English](README.md) · [简体中文](README_Simplified_Chinese.md) · [繁體中文](README_Classical_Chinese.md)
 
-# Summer Breeze Fan
+# Portable Mini Air Conditioner
 
-Everything you want from a desk fan, except the breeze.
+A pocket-sized AC for your browser. Send a friend a cool breeze, complete with the sound of the fan.
 
 <p align="center">
-  <img src="fun_v0.1.png" width="320" alt="Mint green desk fan with three speed buttons and separate sound and oscillation switches">
+  <img src="all-files/Air-conditioner.png" width="420" alt="The mini AC in cooling mode with a 22°C setpoint and medium fan speed">
 </p>
 
-Download [index.html](index.html) and open it in a browser. The fan runs offline with no installation, build step or server. Both sound effects are built in.
+Download [index.html](index.html) from the repository root and open it in a browser. The graphics, digital font and three sound effects are embedded. It works offline without installation or a server.
 
-## Controls
+## Remote control
 
-| Action | Result |
-| --- | --- |
-| Press 1, 2 or 3 on the base or keyboard | Start the fan or change speed. A green light marks the current speed. |
-| Press the orange power button | Turn off or resume the last speed. The first start uses speed 1. |
-| Press 0 on the keyboard | Turn off and let the blades coast to a stop. |
-| Toggle 摇头 (oscillation) | Turn the head from side to side or let it return to center. |
-| Toggle 音效 (sound) | Mute or restore both the motor and the button clicks without changing speed. |
+| Button | Action | Shortcut |
+| --- | --- | --- |
+| Red power button | Turn the unit on or off and move the vent | P |
+| 制冷 / 制热 | Select cooling or heating. The display and airflow change color. | — |
+| ＋ / － | Adjust the setpoint in 1°C steps from 16°C to 31°C | ↑ / ↓ |
+| Fan speed | Cycle through low, medium and high. The sound and animation follow the speed. | — |
+| Sound | Mute or restore all sounds, even in standby | M |
 
-Use Tab to move between controls and Space or Enter to activate them. The page follows the system color scheme. The reduced motion preference disables oscillation. You can still start the blades manually.
+The unit starts in standby. Use Tab to move between buttons and Space or Enter to activate them. The page follows the system color scheme and reduced motion preference.
 
-## How it works
+## Settings and sound
 
-- **Artwork** — CSS shapes the blades, housing and buttons. Inline SVG draws the grille and icons. On short landscape screens, the title and switches sit beside the fan.
-- **Motor** — The three speeds target 540, 720 and 1350 degrees per second. The rotor angle follows an exponential velocity curve integrated over each frame, with time constants of 0.9 s for acceleration and 2.2 s for deceleration.
-- **Oscillation** — The head turns up to 24° each way on a 4.5 s cycle. Animation frames pause when the page is hidden and stop once the blades and head come to rest.
-- **Audio** — The motor recording loops with a 100 ms crossfade. Volume, pitch and filter cutoff rise with each speed, then fall as the fan coasts down. Power, speed and toggle controls have distinct clicks. Muting silences both the motor and the buttons. Both sounds are embedded and decoded on demand.
+- From November through February, the default is heating at 28°C. The rest of the year, it is cooling at 22°C. The browser saves mode, temperature, fan speed and mute preferences for 30 days after the last change. If storage is blocked, controls still work for the current session.
+- Audio loads on the first audible action. The wind loop uses a crossfade at the seam, changes speed smoothly and fades out on shutdown. The wind sound was adapted from the existing recording credited in its metadata to InspectorJ, “28.9.17”.
+
+## Files
+
+The root `index.html` and [all-files/index-single.html](all-files/index-single.html) are identical offline copies. The repository root can also serve as the entry point for a static site.
+
+The editable version starts at [all-files/index.html](all-files/index.html). After changing the HTML, CSS, JavaScript or assets in that directory, developers can run `node all-files/build.mjs` to refresh both offline copies. The release includes the generated files.
 
 ## License
 
