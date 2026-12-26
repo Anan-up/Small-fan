@@ -27,7 +27,7 @@ Use Tab to move between controls and Space or Enter to activate them. The page f
 - **Artwork** — CSS shapes the blades, housing and buttons. Inline SVG draws the grille and icons. On short landscape screens, the title and switches sit beside the fan.
 - **Motor** — The three speeds target 540, 720 and 1350 degrees per second. The rotor angle follows an exponential velocity curve integrated over each frame, with time constants of 0.9 s for acceleration and 2.2 s for deceleration.
 - **Oscillation** — The head turns up to 24° each way on a 4.5 s cycle. Animation frames pause when the page is hidden and stop once the blades and head come to rest.
-- **Audio** — Web Audio decodes the embedded Ogg loop on the first unmuted start. Volume and pitch change smoothly with speed. Muting or switching off fades out and releases the loop. The controls still work if the browser cannot decode the audio.
+- **Audio** — The motor recording loops with a 100 ms crossfade. Volume, pitch and filter cutoff rise with each speed, then fall as the fan coasts down. Power, speed and toggle controls have distinct clicks. Muting silences both the motor and the buttons. Both sounds are embedded and decoded on demand.
 
 ## License
 
