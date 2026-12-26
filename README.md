@@ -1,43 +1,33 @@
-[English](README.md) | [简体中文](README_Simplified_Chinese.md) | [繁體中文](README_Classical_Chinese.md)
+[English](README.md) · [简体中文](README_Simplified_Chinese.md) · [繁體中文](README_Classical_Chinese.md)
 
 # Summer Breeze Fan
 
-This is a **pure front-end, single-file fun webpage** — the "Summer Cooling Fan," a self-deprecating little toy project. Just open it and play.
+Everything you want from a desk fan, except the breeze.
 
-## Project Overview
+<p align="center">
+  <img src="fun_v0.1.png" width="320" alt="Mint green desk fan with three speed buttons and separate sound and oscillation switches">
+</p>
 
-| Item | Details |
-|------|---------|
-| Form | A single `index.html` (~34KB), zero dependencies, zero build |
-| Tech | Vanilla HTML + CSS + JS, no frameworks |
-| External resources | None — two sound effects (fan hum, button click) are embedded as base64 |
-| Features | Three fan speeds, oscillation toggle, fan sound effects, dark mode |
+Download [index.html](index.html) and open it in a browser. The fan runs offline with no installation, build step or server. Both sound effects are built in.
 
-## Structure Breakdown
+## Controls
 
-**1. A fan drawn entirely in CSS**
-- Outer ring + grille (concentric circles via `radial-gradient` + radial lines via `repeating-conic-gradient`) + center cap — all drawn with pseudo-elements and gradients, not a single image
-- Three blades shaped with `border-radius: 20% 50%`, each rotated 120° apart
-- Add a neck and a base, and you have a complete desk fan
+| Action | Result |
+| --- | --- |
+| Press 1, 2 or 3 on the base or keyboard | Start the fan or change speed. A green light marks the current speed. |
+| Press the orange power button | Turn off or resume the last speed. The first start uses speed 1. |
+| Press 0 on the keyboard | Turn off and let the blades coast to a stop. |
+| Toggle 摇头 (oscillation) | Turn the head from side to side or let it return to center. |
+| Toggle 音效 (sound) | Mute or restore both the motor and the button clicks without changing speed. |
 
-**2. Physics-feel animation**
-- Driven by `requestAnimationFrame`; blade angular velocity approaches its target with first-order inertia: **fast spin-up (τ=0.9s), slow spin-down (τ=2.2s)** — after power-off the blades coast to a stop instead of freezing instantly
-- Three speeds: 540°/s, 720°/s, 1350°/s
-- Oscillation: smoothly ramped swing amplitude (±5°, 4.5s period); when oscillation is switched off, the fan naturally returns to center without "snapping"
-- A `dt` cap of 0.1s prevents angle jumps when returning from a background tab
+Use Tab to move between controls and Space or Enter to activate them. The page follows the system color scheme. The reduced motion preference disables oscillation. You can still start the blades manually.
 
-**3. Web Audio sound effects**
-- The fan hum is a looping source; when switching speeds, **volume and pitch (playbackRate) transition exponentially, like a real motor** (`setTargetAtTime`)
-- Audio is initialized and decoded on first click (to bypass browser autoplay restrictions), with silent fallback on failure
+## How it works
 
-**4. Attention to detail**
-- Follows the system dark mode (black/white palette via CSS variables)
-- Respects `prefers-reduced-motion`: oscillation is automatically disabled for users who prefer reduced motion
-- Buttons have `focus-visible` focus styles and a skeuomorphic pressed-down effect; touch screens supported (tap highlight removed)
-
-## project screenshot
-
-![project-screenshot](fun_v0.1.png)
+- **Artwork** — CSS shapes the blades, housing and buttons. Inline SVG draws the grille and icons. On short landscape screens, the title and switches sit beside the fan.
+- **Motor** — The three speeds target 540, 720 and 1350 degrees per second. The rotor angle follows an exponential velocity curve integrated over each frame, with time constants of 0.9 s for acceleration and 2.2 s for deceleration.
+- **Oscillation** — The head turns up to 24° each way on a 4.5 s cycle. Animation frames pause when the page is hidden and stop once the blades and head come to rest.
+- **Audio** — Web Audio decodes the embedded Ogg loop on the first unmuted start. Volume and pitch change smoothly with speed. Muting or switching off fades out and releases the loop. The controls still work if the browser cannot decode the audio.
 
 ## License
 
