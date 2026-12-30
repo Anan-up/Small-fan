@@ -1,4 +1,20 @@
-[English](README.md) · [简体中文](README_Simplified_Chinese.md) · [繁體中文](README_Classical_Chinese.md)
+<p align="center">
+  <img width="100%" src="https://repository-images.githubusercontent.com/1341297557/e6668fa8-aded-4871-b514-933648f9f62d" alt="Summer Breeze Fan · Anan Island pixel art">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Built%20with-HTML-32699a?style=flat-square&amp;labelColor=1e3553" alt="Built with · HTML">
+  <img src="https://img.shields.io/badge/Speed-3%20settings-137768?style=flat-square&amp;labelColor=1e3553" alt="Speed · 3 settings">
+</p>
+
+<p align="center">
+  <strong><a href="https://game.anan666.cn/Small-fan/">Try it</a> · <a href="#user-content-guide">Guide</a> · <a href="index.html">Source</a> · <a href="LICENSE">License</a> · <a href="https://github.com/Anan-up#user-content-01-studio">Anan Island</a></strong><br>
+  <sub>English · <a href="README_Simplified_Chinese.md">Simplified Chinese</a> · <a href="README_Classical_Chinese.md">Traditional Chinese</a></sub>
+</p>
+
+> **Design note** · The fan feels most like a real desk fan just after you switch it off. The blades coast for longer than they take to spin up, giving the rotor a sense of weight.
+
+<a name="guide"></a>
 
 # Summer Breeze Fan
 
